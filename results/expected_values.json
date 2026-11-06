@@ -1,0 +1,58 @@
+{
+  "fiscal_years": {
+    "FY2010": {
+      "Revenue": 9395871.28,
+      "Orders": 19743,
+      "Average Order Value": 475.91,
+      "Units": 5626494,
+      "Customers": 4239,
+      "New Customers": 4239,
+      "Repeat Customer Rate": 0.6636,
+      "Return Rate": 0.0256,
+      "Guest Revenue Share": 0.1133
+    },
+    "FY2011": {
+      "Revenue": 9632333.24,
+      "Orders": 18957,
+      "Average Order Value": 508.11,
+      "Units": 5248634,
+      "Customers": 4293,
+      "New Customers": 1585,
+      "Repeat Customer Rate": 0.6387,
+      "Return Rate": 0.0313,
+      "Guest Revenue Share": 0.1461
+    }
+  },
+  "yoy_FY2011_vs_FY2010": {
+    "Revenue": 0.0252,
+    "Orders": -0.0398,
+    "Average Order Value": 0.0677,
+    "Customers": 0.0127
+  },
+  "region_share_FY2011": {
+    "EU": 0.1197,
+    "Rest of world": 0.0339,
+    "United Kingdom": 0.8464
+  },
+  "top_countries_outside_UK_FY2011": {
+    "Netherlands": 272161.0,
+    "EIRE": 263710.0,
+    "Germany": 198357.0,
+    "France": 177954.0,
+    "Australia": 138104.0
+  },
+  "top_products_FY2011": {
+    "Regency cakestand 3 tier": 168162.0,
+    "White hanging heart t-light holder": 102236.0,
+    "Party bunting": 98527.0,
+    "Jumbo bag red retrospot": 91933.0,
+    "Medium ceramic top storage jar": 81448.0
+  },
+  "revenue_share_top_20pct_products_FY2011": 0.7847,
+  "best_month": {
+    "month": "2011-11",
+    "revenue": 1452113.0
+  },
+  "month_3_retention_first_cohort": 0.4248,
+  "month_3_retention_median_cohort": 0.1996
+}

@@ -1,0 +1,9 @@
+{
+  "raw_rows": 1067371,
+  "after_removing_duplicates": 1033036,
+  "non_product_lines": 5980,
+  "dropped_zero_price_or_adjustments": 5928,
+  "sales_lines": 1003214,
+  "return_lines": 17914,
+  "sales_lines_without_customer": 226637
+}
