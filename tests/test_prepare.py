@@ -17,15 +17,25 @@ RAW = raw_rows(
     ("C536379", "22197", "POPCORN HOLDER", -12, T, 0.85, 14527.0, "United Kingdom"),        # cancellation
     ("536380", "22198", "ADJUSTED", 5, T, 0.0, None, "United Kingdom"),                     # zero price
     ("536381", "22199", "GUEST ITEM", 2, T, 4.0, None, "United Kingdom"),                   # guest order
-)
+    ("536381", "22199", "GUEST ITEM", 2, T, 4.0, None, "United Kingdom"),                   # line repeated in one sheet
+).assign(Sheet=["2010", "2011", "2010", "2010", "2010", "2010", "2010"])
 
 
 def test_clean_separates_sales_returns_and_noise():
     sales, returns, log = p.clean(RAW)
     assert log["after_removing_duplicates"] == 5 and log["non_product_lines"] == 1
+    assert log["repeated_within_a_sheet"] == 1                         # the other copy is the sheet overlap
     assert sales["Invoice"].tolist() == ["536365", "536381"]
     assert returns["Quantity"].tolist() == [12]                        # returns as positive quantities
     assert log["sales_lines_without_customer"] == 1
+
+
+def test_product_codes_are_unique_for_power_bi():
+    sales, returns, _ = p.clean(raw_rows(("1", "85123A", "HEART", 1, T, 1.0, 1.0, "Germany"),
+                                         ("2", "85123a ", "HEART", 1, T, 1.0, 1.0, "Germany")))
+    fact = p.fact(sales).assign(Description=sales["Description"].to_numpy())
+    products = p.dimensions(fact, p.fact(returns).assign(Description=returns["Description"].to_numpy()))["Products"]
+    assert products["StockCode"].tolist() == ["85123A"]                # Power BI treats 85123a as the same key
 
 
 def test_fact_labels_guests_and_computes_revenue():

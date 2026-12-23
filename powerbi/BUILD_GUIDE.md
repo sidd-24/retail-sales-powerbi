@@ -63,11 +63,11 @@ Formats:
 **Page 2: Customers.**
 - **Cards:** Customers, New Customers, Repeat Customer Rate, Guest Revenue Share.
 - **Clustered column chart:** `Calendar[YearMonth]` × New Customers and Returning Customers.
-- **Matrix:** rows `Sales[CohortMonth]`, columns `Sales[MonthsSinceFirst]`, values `Cohort Retention %`. Add conditional formatting (background colour scale) to make the cohort heat map. Turn off totals.
+- **Matrix:** rows `Sales[CohortMonth]`, columns `Sales[MonthsSinceFirst]`, values `Cohort Retention %`. Add conditional formatting (background colour scale) to make the cohort heat map. Turn off totals. December 2011 has only 9 days of data, so the last value of each cohort is too low.
 
 **Page 3: Products and returns.**
 - **Table:** `Products[Product]`, Revenue, Units, Returned Value, Return Rate, Product Rank. Sort by Revenue.
-- **Pareto chart:** line and clustered column chart; X = `Products[Product]` sorted by Revenue, columns = Revenue, line = Cumulative Revenue Share. Limit it to the top 200 products with a filter.
+- **Pareto chart:** line and clustered column chart; X = `Products[Product]` sorted by Revenue, columns = Revenue, line = Cumulative Revenue Share. Limit it to the top 200 products with a filter; the line still shows the share of all revenue.
 - **Scatter:** Revenue vs Return Rate per product, to spot products that sell well but come back.
 
 **Page 4: Data notes.** A text box with the cleaning steps and counts from [`results/cleaning_log.json`](../results/cleaning_log.json):
@@ -91,7 +91,7 @@ With the slicer on FY2011, the cards must show:
 | Return Rate | 3.1 % | 2.6 % |
 | Guest Revenue Share | 14.6 % | 11.3 % |
 
-The Pareto chart should reach about 78 % at the top 20 % of products. If a number differs, the cause is almost always a data type (StockCode or CustomerID loaded as a number) or a missing relationship.
+The line of the Pareto chart must end at 45.9 % (the top 200 products). All of the top 20 % of products together bring 78 %. If a number differs, the cause is almost always a data type (StockCode or CustomerID loaded as a number) or a missing relationship.
 
 ## 7. Finish
 

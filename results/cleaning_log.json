@@ -1,5 +1,6 @@
 {
   "raw_rows": 1067371,
+  "repeated_within_a_sheet": 12133,
   "after_removing_duplicates": 1033036,
   "non_product_lines": 5980,
   "dropped_zero_price_or_adjustments": 5928,

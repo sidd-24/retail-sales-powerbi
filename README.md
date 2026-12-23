@@ -23,7 +23,7 @@ erDiagram
 |---|---:|---|
 | Sales | 1,003,214 | One row per invoice line, with cohort month and months since the customer's first purchase |
 | Returns | 17,914 | Cancelled invoice lines |
-| Products | 4,891 | Product name (most common description per code) |
+| Products | 4,721 | Product name (most common description per code) |
 | Customers | 5,852 | Country, first purchase, cohort month |
 | Countries | 43 | Region: United Kingdom, EU, rest of world |
 | Calendar | 739 | Day, month, week, weekday, fiscal year (December–November) |
@@ -37,11 +37,16 @@ The fiscal year runs December to November. The data starts on 1 December 2009 an
 | Step | Rows |
 |---|---:|
 | Raw lines (two yearly sheets) | 1,067,371 |
-| Duplicates removed: the two sheets overlap from 1 to 9 December 2010 | −34,335 |
+| Duplicates removed: the two sheets overlap from 1 to 9 December 2010 | −22,202 |
+| Lines repeated within one sheet removed (same invoice, product, quantity, price and minute) | −12,133 |
 | Postage, fees, bank charges and manual adjustments removed (not products) | −5,980 |
 | Zero-price lines and stock adjustments removed | −5,928 |
 | Cancellations moved to the Returns table | 17,914 |
 | **Sales lines** | **1,003,214** |
+
+The repeated lines could also be genuine second entries. Keeping them would add about £59k (0.3 %) to total revenue.
+
+Product codes are converted to upper case. The raw data has 170 codes in two spellings (`85123A` and `85123a`). Power BI ignores case, so they would be duplicate keys and the relationship to Products couldn't be created.
 
 23 % of sales lines have no customer ID. They are kept as "Guest", so revenue is complete, but they are left out of every customer metric.
 
@@ -85,7 +90,7 @@ pip install -r requirements.txt
 
 python prepare_data.py             # downloads the data (45 MB), writes data/model/*.csv
 python expected_values.py          # the numbers the report must show
-pytest                             # 12 tests of the cleaning rules
+pytest                             # 13 tests of the cleaning rules
 ```
 
 Then follow [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md) in Power BI Desktop.

@@ -43,16 +43,17 @@
   },
   "top_products_FY2011": {
     "Regency cakestand 3 tier": 168162.0,
-    "White hanging heart t-light holder": 102236.0,
+    "White hanging heart t-light holder": 104030.0,
     "Party bunting": 98527.0,
     "Jumbo bag red retrospot": 91933.0,
     "Medium ceramic top storage jar": 81448.0
   },
-  "revenue_share_top_20pct_products_FY2011": 0.7847,
+  "revenue_share_top_20pct_products_FY2011": 0.7804,
+  "revenue_share_top_200_product_names_FY2011": 0.4591,
   "best_month": {
     "month": "2011-11",
     "revenue": 1452113.0
   },
   "month_3_retention_first_cohort": 0.4248,
-  "month_3_retention_median_cohort": 0.1996
+  "month_3_retention_median_cohort": 0.2011
 }

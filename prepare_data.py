@@ -32,15 +32,18 @@ def raw() -> pd.DataFrame:
         with urllib.request.urlopen(URL) as response:
             zipfile.ZipFile(io.BytesIO(response.read())).extractall(RAW.parent)
     sheets = pd.read_excel(RAW, sheet_name=None, engine="calamine", dtype={"Invoice": str, "StockCode": str})
-    return pd.concat(sheets.values(), ignore_index=True)
+    return pd.concat([sheet.assign(Sheet=name) for name, sheet in sheets.items()], ignore_index=True)
 
 
 def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
     log = {"raw_rows": len(df)}
-    # the two sheets overlap (1-9 December 2010), so those days appear twice
-    df = df.drop_duplicates()
+    # Most duplicates come from the overlap of the two sheets (1-9 December 2010). The others are lines
+    # repeated within one sheet: same invoice, product, quantity, price and minute.
+    log["repeated_within_a_sheet"] = int(df.duplicated().sum())
+    df = df.drop_duplicates([column for column in df if column != "Sheet"])
     log["after_removing_duplicates"] = len(df)
-    df = df.assign(StockCode=df["StockCode"].str.strip(), Invoice=df["Invoice"].str.strip())
+    # Power BI ignores upper and lower case, so "85123A" and "85123a" would be a duplicate key in Products
+    df = df.assign(StockCode=df["StockCode"].str.strip().str.upper(), Invoice=df["Invoice"].str.strip())
     is_product = df["StockCode"].str.match(PRODUCT_CODE)
     log["non_product_lines"] = int((~is_product).sum())
     df = df[is_product]

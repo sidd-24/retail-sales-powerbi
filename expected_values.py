@@ -48,8 +48,10 @@ def main():
     fy11 = sales[sales["FiscalYear"] == "FY2011"]
     by_product = fy11.groupby("StockCode")["Revenue"].sum().sort_values(ascending=False)
     top20 = by_product.head(int(len(by_product) * 0.2)).sum() / by_product.sum()
+    # the visuals group by product name, and the Pareto chart shows the top 200
+    by_name = fy11.merge(products, on="StockCode").groupby("Product")["Revenue"].sum()
     monthly = sales.groupby("YearMonth")["Revenue"].sum()
-    cohorts = sales[sales["MonthsSinceFirst"].notna()]
+    cohorts = sales[sales["MonthsSinceFirst"].notna() & (sales["YearMonth"] < "2011-12")]     # December 2011 has only 9 days
     cohort_size = cohorts[cohorts["MonthsSinceFirst"] == 0].groupby("CohortMonth")["CustomerID"].nunique()
     month3 = cohorts[cohorts["MonthsSinceFirst"] == 3].groupby("CohortMonth")["CustomerID"].nunique() / cohort_size
     result = {
@@ -60,6 +62,7 @@ def main():
         "top_products_FY2011": {products.set_index("StockCode")["Product"].get(code, code): round(v, 0)
                                 for code, v in by_product.head(5).items()},
         "revenue_share_top_20pct_products_FY2011": round(float(top20), 4),
+        "revenue_share_top_200_product_names_FY2011": round(float(by_name.nlargest(200).sum() / by_name.sum()), 4),
         "best_month": {"month": monthly.idxmax(), "revenue": round(float(monthly.max()), 0)},
         "month_3_retention_first_cohort": round(float(month3.iloc[0]), 4),
         "month_3_retention_median_cohort": round(float(month3.median()), 4),

@@ -83,10 +83,12 @@ DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( Countries ) ) )
 Product Rank =
 RANKX ( ALLSELECTED ( Products[Product] ), [Revenue], , DESC, DENSE )
 
-// cumulative share of revenue for a Pareto chart (products sorted by revenue)
+// Cumulative share of total revenue for a Pareto chart with Products[Product] on the axis. It must iterate
+// the axis column itself: over another column, such as StockCode, the axis filter stays active and every
+// product would only see its own revenue. The total ignores the chart's top 200 filter.
 Cumulative Revenue Share =
 VAR currentRevenue = [Revenue]
 VAR productsUpToHere =
-    FILTER ( ALLSELECTED ( Products[StockCode] ), [Revenue] >= currentRevenue )
+    FILTER ( ALLSELECTED ( Products[Product] ), [Revenue] >= currentRevenue )
 RETURN
-    DIVIDE ( SUMX ( productsUpToHere, [Revenue] ), CALCULATE ( [Revenue], ALLSELECTED ( Products ) ) )
+    DIVIDE ( SUMX ( productsUpToHere, [Revenue] ), CALCULATE ( [Revenue], REMOVEFILTERS ( Products ) ) )
