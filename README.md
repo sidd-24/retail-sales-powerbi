@@ -115,7 +115,6 @@ powerbi/retail-sales.pbip            opens the report in Power BI Desktop
 powerbi/retail-sales.SemanticModel/  tables, relationships, measures (text files)
 powerbi/retail-sales.Report/         the four pages (text files)
 powerbi/BUILD_GUIDE.md               how the report is built, with a number check
-powerbi/measures.dax, theme.json     measures and theme as separate files
 docs/                                screenshots
 results/                             cleaning log, expected values
 tests/                               cleaning rules, model columns

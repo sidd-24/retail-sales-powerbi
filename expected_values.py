@@ -1,7 +1,7 @@
 """
-Computes the dashboard's KPIs in pandas, with the same definitions as the DAX measures in
-measures.dax. The results (results/expected_values.json and the table in the README) are a
-checklist: after building the report, every card in Power BI must show these numbers.
+Computes the dashboard's KPIs in pandas, with the same definitions as the DAX measures of the
+report. The results (results/expected_values.json and the table in the README) are a
+checklist: after a change to the report, every card in Power BI must show these numbers.
 
     python expected_values.py
 """
