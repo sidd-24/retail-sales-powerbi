@@ -1,0 +1,83 @@
+table Returns
+	lineageTag: bf9e3930-c5b9-59e5-bd8f-e7df52be375a
+
+	column InvoiceNo
+		dataType: string
+		isHidden
+		lineageTag: 33465ba7-1cc8-5068-800c-5a60c7936df3
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 39dbacd1-897b-5d03-bddb-d1acb5e74918
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: df01388b-76a1-5bf5-a3c1-fc55c7de96ca
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column StockCode
+		dataType: string
+		isHidden
+		lineageTag: 5ce958aa-f871-5033-a74f-4770f7b27920
+		summarizeBy: none
+		sourceColumn: StockCode
+
+	column CustomerID
+		dataType: string
+		isHidden
+		lineageTag: 7449161b-6e6b-52c3-a8dc-22fcf08e2daa
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: f8fafa55-9877-544f-bd1f-398bef90af6b
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: dd6701af-8cd6-5612-b460-c722b3e21799
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: double
+		formatString: \£#,0.00
+		lineageTag: 0ab7b525-d020-509b-92f5-16ac8adc1d60
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column Revenue
+		dataType: double
+		isHidden
+		formatString: \£#,0.00
+		lineageTag: b55d7b83-21ab-50f8-989a-7a9313a6f044
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Returns.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"InvoiceNo", type text}, {"Date", type date}, {"Hour", Int64.Type}, {"StockCode", type text}, {"CustomerID", type text}, {"Country", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Revenue", type number}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

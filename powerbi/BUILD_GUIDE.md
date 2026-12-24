@@ -1,27 +1,17 @@
-# Building the report in Power BI Desktop
+# How the report is built
 
-About 1–2 hours. Everything except the visuals is prepared: the cleaned tables, the measures and the theme. Every number in the finished report can be checked against [`results/expected_values.json`](../results/expected_values.json).
+The report is a Power BI Project: the model and the pages are text files, so changes are visible in Git. Built and tested with Power BI Desktop 2.161.
 
-## 1. Data
+## 1. Open it
 
-Run `python prepare_data.py`. It writes six CSV files to `data/model/`.
-
-In Power BI Desktop, for each file: **Home → Get data → Text/CSV → Transform data**, then set these types before loading:
-
-| Table | Columns to check |
-|---|---|
-| Sales | `StockCode`, `CustomerID`, `InvoiceNo`: **Text**. `Date`, `CohortMonth`: Date. `Revenue`, `UnitPrice`: Decimal. `MonthsSinceFirst`: Whole number |
-| Returns | `StockCode`, `CustomerID`, `InvoiceNo`: **Text**. `Date`: Date |
-| Products | `StockCode`: **Text** |
-| Customers | `CustomerID`: **Text**. `FirstPurchase`, `CohortMonth`: Date |
-| Countries | as detected |
-| Calendar | `Date`: Date |
-
-`StockCode` must be text. Power BI detects "85048" as a number, which breaks codes like "79323P" and with them the product relationship.
+1. Run `python prepare_data.py`. It writes six CSV files to `data/model/`.
+2. Open [`retail-sales.pbip`](retail-sales.pbip) in Power BI Desktop.
+3. **Home → Transform data → Edit parameters:** set `DataFolder` to your own `data\model\` folder. The backslash at the end is needed.
+4. Click **Apply changes** or **Refresh**. Loading takes about half a minute.
 
 ## 2. Model
 
-**Model view**, then create these relationships (all many-to-one, single direction):
+All relationships are many-to-one with a single filter direction:
 
 | From | To |
 |---|---|
@@ -33,52 +23,30 @@ In Power BI Desktop, for each file: **Home → Get data → Text/CSV → Transfo
 | Returns[StockCode] | Products[StockCode] |
 | Returns[Country] | Countries[Country] |
 
-Then:
-- **Calendar:** Table tools → *Mark as date table* → `Date`.
-- **Sort orders:** sort `Calendar[Month]` by `MonthNo`, and `Calendar[Weekday]` by `WeekdayNo`.
-- **Hide** the key columns in the fact tables (`Sales[StockCode]`, `Sales[Country]` and so on) so report users pick from the dimensions.
+- **Column types are fixed.** `StockCode` and `CustomerID` must be text. Power BI would detect "85048" as a number, which breaks codes like "79323P" and with them the product relationship.
+- **Calendar** is marked as the date table. Months and weekdays are sorted by their number, not by name.
+- **Key columns** in the fact tables are hidden, so report users pick from the dimensions.
+- **Guest orders** have `CustomerID = "Guest"`, which isn't in the Customers table. The customer measures leave them out.
+- **Measures** are in the table `_Measures`, sorted into folders.
 
-Guest orders have `CustomerID = "Guest"`, which isn't in the Customers table. Power BI groups them under a blank customer; the `Customers` measure excludes them.
+## 3. Pages
 
-## 3. Measures
+The fiscal year button on pages 1 to 3 is shared: choosing a year on one page changes all three.
 
-**Home → Enter data**, name the table `_Measures` and load it. Then add every measure from [`measures.dax`](measures.dax) with *New measure*, and hide the table's dummy column.
+| Page | Content |
+|---|---|
+| 1 Overview | Key figures, revenue by month against last year, regions, top 10 countries outside the UK, top 10 products |
+| 2 Customers | Key figures, new and returning customers per month, heat map of customers who buy again |
+| 3 Products and returns | Table of all products, cumulative revenue share of the top 200, revenue against return rate |
+| 4 Data notes | Cleaning steps with row counts, definitions |
 
-Formats:
-- **Currency (£):** `Revenue`, `Revenue PY`, `Revenue FYTD`, `Average Order Value`, `Returned Value`.
-- **Percentage, one decimal:** all `%` and `Rate` measures, plus `Revenue Share of Total` and `Cumulative Revenue Share`.
+Two choices need an explanation:
+- **The heat map ignores the fiscal year**, because it follows customers over both years. December 2011 is left out, as it has only 9 days of data.
+- **The two charts on page 3 stop at 200 products.** The curve for all products took almost 5 seconds to calculate. It still shows the share of all revenue.
 
-## 4. Theme
+## 4. Check the numbers
 
-**View → Themes → Browse for themes** → [`theme.json`](theme.json).
-
-## 5. Pages
-
-**Page 1: Overview.** Slicer: `Calendar[FiscalYear]` (default FY2011).
-- **Cards:** Revenue, Orders, Average Order Value, Customers, Return Rate. Add Revenue YoY % and Orders YoY % as reference labels.
-- **Line chart:** X = `Calendar[YearMonth]`, Y = Revenue and Revenue PY.
-- **Bar chart:** `Countries[Region]` × Revenue; a second one for the top 10 `Countries[Country]` excluding the United Kingdom (filter pane).
-- **Bar chart:** top 10 `Products[Product]` by Revenue (filter: Top N = 10).
-
-**Page 2: Customers.**
-- **Cards:** Customers, New Customers, Repeat Customer Rate, Guest Revenue Share.
-- **Clustered column chart:** `Calendar[YearMonth]` × New Customers and Returning Customers.
-- **Matrix:** rows `Sales[CohortMonth]`, columns `Sales[MonthsSinceFirst]`, values `Cohort Retention %`. Add conditional formatting (background colour scale) to make the cohort heat map. Turn off totals. December 2011 has only 9 days of data, so the last value of each cohort is too low.
-
-**Page 3: Products and returns.**
-- **Table:** `Products[Product]`, Revenue, Units, Returned Value, Return Rate, Product Rank. Sort by Revenue.
-- **Pareto chart:** line and clustered column chart; X = `Products[Product]` sorted by Revenue, columns = Revenue, line = Cumulative Revenue Share. Limit it to the top 200 products with a filter; the line still shows the share of all revenue.
-- **Scatter:** Revenue vs Return Rate per product, to spot products that sell well but come back.
-
-**Page 4: Data notes.** A text box with the cleaning steps and counts from [`results/cleaning_log.json`](../results/cleaning_log.json):
-- duplicates removed;
-- non-product lines removed;
-- returns split off;
-- the share of guest orders.
-
-## 6. Check the numbers
-
-With the slicer on FY2011, the cards must show:
+Compare the report with this table after a change. The values come from pandas ([`results/expected_values.json`](../results/expected_values.json)).
 
 | Measure | FY2011 | FY2010 |
 |---|---:|---:|
@@ -91,10 +59,8 @@ With the slicer on FY2011, the cards must show:
 | Return Rate | 3.1 % | 2.6 % |
 | Guest Revenue Share | 14.6 % | 11.3 % |
 
-The line of the Pareto chart must end at 45.9 % (the top 200 products). All of the top 20 % of products together bring 78 %. If a number differs, the cause is almost always a data type (StockCode or CustomerID loaded as a number) or a missing relationship.
+The curve on page 3 must end at 45.9 % for FY2011. If a number differs, the cause is almost always a data type or a missing relationship.
 
-## 7. Finish
+## 5. Change it
 
-1. Save as `powerbi/retail-sales.pbix`.
-2. Export a screenshot of each page to `docs/` (`overview.png`, `customers.png`, `products.png`).
-3. Replace the placeholder in the README with the screenshots.
+Save in Power BI Desktop and commit the changed files. If you edit the text files outside Power BI Desktop, close and reopen the report, because it doesn't notice such changes.

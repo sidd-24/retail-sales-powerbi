@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 data/
 *.pbix.bak
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

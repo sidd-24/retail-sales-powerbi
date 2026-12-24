@@ -1,0 +1,28 @@
+relationship 771061a7-ff5b-5b08-8fe4-dcc968dd59d8
+	fromColumn: Sales.Date
+	toColumn: Calendar.Date
+
+relationship 18432758-4758-5a10-9e1d-0ba529ee3ba3
+	fromColumn: Sales.StockCode
+	toColumn: Products.StockCode
+
+relationship a959ce5c-ef7b-5d59-bc85-37ce53687f25
+	fromColumn: Sales.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship 152f3a25-ee91-52a2-bf5f-b7f18bc2f5f8
+	fromColumn: Sales.Country
+	toColumn: Countries.Country
+
+relationship 0257e4be-1b11-5859-8e8f-b0d985630474
+	fromColumn: Returns.Date
+	toColumn: Calendar.Date
+
+relationship 391353f0-df06-534b-ae90-708e5e39a4d2
+	fromColumn: Returns.StockCode
+	toColumn: Products.StockCode
+
+relationship 66de2a85-b2d3-51eb-b485-543469969976
+	fromColumn: Returns.Country
+	toColumn: Countries.Country
+

@@ -1,0 +1,309 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "cleaning",
+  "position": {
+    "x": 24,
+    "y": 82,
+    "z": 1000,
+    "height": 628,
+    "width": 610,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "From raw data to model",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "1,067,371  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "lines in the raw file (UCI Online Retail II, real data)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "-22,202  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "lines that appear in both yearly sheets (1 to 9 December 2010)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "-12,133  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "lines repeated within one sheet",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "-5,980  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "lines that are not products, such as postage and fees",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "-5,928  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "lines with a price of zero and stock adjustments",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "-17,914  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "cancelled lines, moved to the Returns table",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "=1,003,214  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "sales lines in this report",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "226,637 sales lines (23%) have no customer ID. They are kept as guest orders.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'How the raw lines became the sales lines of this report'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

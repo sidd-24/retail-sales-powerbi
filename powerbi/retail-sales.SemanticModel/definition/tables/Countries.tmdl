@@ -1,0 +1,28 @@
+table Countries
+	lineageTag: 7de28be3-39c7-5600-aba6-4643c37bb2c1
+
+	column Country
+		dataType: string
+		isKey
+		lineageTag: 1090fc8a-8834-5ae8-8f47-fdb40a7cbf04
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Region
+		dataType: string
+		lineageTag: 4a00fe1e-ccdf-5ac2-8fe7-b4210d911ce5
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Countries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"Country", type text}, {"Region", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

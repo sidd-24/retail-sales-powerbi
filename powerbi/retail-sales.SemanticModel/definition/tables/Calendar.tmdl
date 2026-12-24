@@ -1,0 +1,95 @@
+table Calendar
+	lineageTag: e9364c04-b2f8-53b6-a20a-17b8d60974e3
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 5cd283d6-8cbf-5883-a81e-2fca50b7821c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a2deeac4-75f0-509b-832c-2276a90aca2c
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: c461ae2f-140a-528a-8cd9-11acbe89ce45
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f00b2fc5-6859-5895-9f09-0e64a4395ea0
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column Month
+		dataType: string
+		lineageTag: 87c43335-f4b5-5ad0-9dec-75541b9278f9
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+	column YearMonth
+		dataType: string
+		lineageTag: adbac01b-d65b-5bc6-a949-dc087ee7e0e6
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column Week
+		dataType: int64
+		formatString: 0
+		lineageTag: b1fe22f4-9546-5fad-aa87-7c1ae8c99479
+		summarizeBy: none
+		sourceColumn: Week
+
+	column Weekday
+		dataType: string
+		lineageTag: 24b823f0-37ff-5863-ac90-66f40a930b91
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: WeekdayNo
+
+	column WeekdayNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cb22915e-c7c5-564e-9e7a-411ef60a685e
+		summarizeBy: none
+		sourceColumn: WeekdayNo
+
+	column IsWeekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3009167b-88c6-5f68-a63f-7e7e998ba1b2
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	column FiscalYear
+		dataType: string
+		lineageTag: 1a2e7b76-71c9-5278-b242-8aeb16d5edb4
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	partition Calendar = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Calendar.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNo", Int64.Type}, {"Month", type text}, {"YearMonth", type text}, {"Week", Int64.Type}, {"Weekday", type text}, {"WeekdayNo", Int64.Type}, {"IsWeekend", type logical}, {"FiscalYear", type text}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

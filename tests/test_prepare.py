@@ -1,3 +1,6 @@
+import re
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -67,3 +70,13 @@ def test_dimensions_fiscal_year_and_regions():
         "Germany": "EU", "Japan": "Rest of world", "United Kingdom": "United Kingdom"}
     customers = dims["Customers"].set_index("CustomerID")
     assert customers.loc["1", "FirstPurchase"] == pd.Timestamp("2010-11-30").date()
+
+
+def test_power_bi_model_has_the_columns_of_the_files(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(p, "raw", lambda: RAW)
+    p.main()
+    tables = Path(__file__).parents[1] / "powerbi/retail-sales.SemanticModel/definition/tables"
+    for name in ["Sales", "Returns", "Products", "Customers", "Countries", "Calendar"]:
+        model = re.findall(r"sourceColumn: (\S+)", (tables / f"{name}.tmdl").read_text(encoding="utf-8"))
+        assert model == pd.read_csv(p.OUT / f"{name}.csv", nrows=0).columns.tolist(), name

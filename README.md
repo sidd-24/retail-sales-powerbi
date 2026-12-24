@@ -4,7 +4,13 @@
 
 A sales, customer and product dashboard for a UK online gift retailer, built on 1 million real transactions from 2009–2011 ([UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)). Python cleans the raw export into a star schema. Power BI holds the model, the DAX measures and the report pages.
 
-> **Status:** data model, measures, theme and build guide are done. The report pages are being built in Power BI Desktop by following [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md); screenshots will follow.
+![Overview page: key figures, revenue by month, region, country and product](docs/overview.png)
+
+| Customers | Products and returns |
+|---|---|
+| ![Customers page with a heat map of repeat purchases](docs/customers.png) | ![Products page with product table, revenue concentration and return rates](docs/products.png) |
+
+A fourth page explains the data cleaning and the definitions. The screenshots show FY2011 with German number formats, so £9.632.333 means 9.6 million pounds.
 
 ## Data model
 
@@ -52,16 +58,16 @@ Product codes are converted to upper case. The raw data has 170 codes in two spe
 
 ## Measures
 
-[`powerbi/measures.dax`](powerbi/measures.dax) defines:
+The 20 measures are in [`_Measures.tmdl`](powerbi/retail-sales.SemanticModel/definition/tables/_Measures.tmdl):
 - **sales:** revenue, orders, average order value, units;
 - **time comparisons:** prior year, year-on-year change and fiscal year to date;
 - **customers:** new, returning, repeat rate, guest share and cohort retention;
 - **returns:** return rate;
-- **products and markets:** product rank, revenue share and a cumulative share for a Pareto chart.
+- **products and markets:** product rank, revenue share and the cumulative share of the best products.
 
 ## What the data shows
 
-Every number below is computed in pandas by [`expected_values.py`](expected_values.py) with the same definitions as the DAX measures. It doubles as the checklist for the finished report.
+Every number below is computed in pandas by [`expected_values.py`](expected_values.py) with the same definitions as the DAX measures. I compared the measures in Power BI with pandas, and the results match.
 
 | | FY2010 | FY2011 | Change |
 |---|---:|---:|---:|
@@ -89,20 +95,28 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python prepare_data.py             # downloads the data (45 MB), writes data/model/*.csv
-python expected_values.py          # the numbers the report must show
-pytest                             # 13 tests of the cleaning rules
+python expected_values.py          # the numbers the report shows
+pytest                             # 14 tests: cleaning rules, and that the model fits the files
 ```
 
-Then follow [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md) in Power BI Desktop.
+Then open `powerbi/retail-sales.pbip` in Power BI Desktop (free, Windows only):
+
+1. **Home → Transform data → Edit parameters:** set `DataFolder` to your own `data\model\` folder, with a backslash at the end.
+2. Click **Apply changes** or **Refresh** to load the data.
+
+[`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md) explains how the model and the pages are built.
 
 ## Project structure
 
 ```
-prepare_data.py          cleaning and star schema
-expected_values.py       KPIs in pandas, mirroring the DAX measures
-powerbi/measures.dax     all DAX measures
-powerbi/theme.json       report theme
-powerbi/BUILD_GUIDE.md   step-by-step build of the report, with a checklist
-results/                 cleaning log, expected values
-tests/                   cleaning rules
+prepare_data.py                      cleaning and star schema
+expected_values.py                   KPIs in pandas, mirroring the DAX measures
+powerbi/retail-sales.pbip            opens the report in Power BI Desktop
+powerbi/retail-sales.SemanticModel/  tables, relationships, measures (text files)
+powerbi/retail-sales.Report/         the four pages (text files)
+powerbi/BUILD_GUIDE.md               how the report is built, with a number check
+powerbi/measures.dax, theme.json     measures and theme as separate files
+docs/                                screenshots
+results/                             cleaning log, expected values
+tests/                               cleaning rules, model columns
 ```

@@ -1,0 +1,276 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "reading",
+  "position": {
+    "x": 646,
+    "y": 82,
+    "z": 2000,
+    "height": 628,
+    "width": 610,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read the report",
+                    "textStyle": {
+                      "fontSize": "13pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Fiscal year:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "December to November. The data starts on 1 December 2009 and ends on 9 December 2011, so calendar years would compare a full year with a few days.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "FY2010:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "there is no year before it, so changes against last year are empty and every customer counts as new.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "December 2011:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "only 9 days of data. These days are not part of FY2010 or FY2011.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Revenue:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "before returns. Returns are shown separately as return rate (returned value divided by revenue).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Repeat customer rate:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "share of the year's customers with at least two orders in that year.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Misleading product:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "\"Medium ceramic top storage jar\" is a top product only because of one huge order that was cancelled the same day.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "5pt",
+                      "color": "#111827"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Check:  ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#111827",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "the key figures match a separate calculation in Python (results/expected_values.json).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4B5563"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Definitions and limits of the report'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

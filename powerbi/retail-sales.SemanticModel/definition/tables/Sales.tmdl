@@ -1,0 +1,99 @@
+table Sales
+	lineageTag: 11741237-9acd-5226-ab82-2a4fe1047847
+
+	column InvoiceNo
+		dataType: string
+		isHidden
+		lineageTag: fcb04cb7-b2dc-558e-8574-502618d6bba6
+		summarizeBy: none
+		sourceColumn: InvoiceNo
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4ad99383-2155-516f-a89f-b302af9ca01f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: 0fd9a3ab-3854-584f-a8f5-aa1aa091224e
+		summarizeBy: none
+		sourceColumn: Hour
+
+	column StockCode
+		dataType: string
+		isHidden
+		lineageTag: c87b2f99-edcd-5a6b-bf23-fda557811652
+		summarizeBy: none
+		sourceColumn: StockCode
+
+	column CustomerID
+		dataType: string
+		isHidden
+		lineageTag: 8072bd27-bc75-5c1f-8f60-035c6d5150a0
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+	column Country
+		dataType: string
+		isHidden
+		lineageTag: 9d74d9bf-8148-5ddb-bbd7-f1820ae3cfc8
+		summarizeBy: none
+		sourceColumn: Country
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a81a4645-7f9b-5a82-971c-a0ed41814dd5
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: double
+		formatString: \£#,0.00
+		lineageTag: 9659d0c4-f198-5cde-b3c2-06575d795495
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column Revenue
+		dataType: double
+		isHidden
+		formatString: \£#,0.00
+		lineageTag: d084d139-955a-5f39-aac4-959e5bce3168
+		summarizeBy: sum
+		sourceColumn: Revenue
+
+	column CohortMonth
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: f7b722a8-8ed9-5afb-8ecf-fffda49cd157
+		summarizeBy: none
+		sourceColumn: CohortMonth
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MonthsSinceFirst
+		dataType: int64
+		formatString: 0
+		lineageTag: b15e214a-b760-57be-8541-bd8042e89d2a
+		summarizeBy: none
+		sourceColumn: MonthsSinceFirst
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Headers, {{"InvoiceNo", type text}, {"Date", type date}, {"Hour", Int64.Type}, {"StockCode", type text}, {"CustomerID", type text}, {"Country", type text}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"Revenue", type number}, {"CohortMonth", type date}, {"MonthsSinceFirst", Int64.Type}}, "en-US")
+				in
+				    Types
+
+	annotation PBI_ResultType = Table
+

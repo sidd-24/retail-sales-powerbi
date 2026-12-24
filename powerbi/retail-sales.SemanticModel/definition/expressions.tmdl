@@ -1,0 +1,6 @@
+/// Folder with the six CSV files from prepare_data.py. Must end with a backslash.
+expression DataFolder = "E:\GitProjects\retail-sales-powerbi\data\model\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: bb57e2d1-6033-5bf9-a654-2c6109f058d1
+
+	annotation PBI_ResultType = Text
+

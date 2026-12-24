@@ -1,0 +1,148 @@
+table _Measures
+	lineageTag: fa4a1272-92fa-51e9-a3e6-dcd352032c2a
+
+	measure Revenue = SUM ( Sales[Revenue] )
+		formatString: \£#,0
+		displayFolder: Sales
+		lineageTag: a27de357-6be5-54eb-85f0-5e2c719273fd
+
+	measure Orders = DISTINCTCOUNT ( Sales[InvoiceNo] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: aa1166c0-637f-584c-84a1-b8449e7e2b2d
+
+	measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: \£#,0.00
+		displayFolder: Sales
+		lineageTag: 34365c19-90d1-5ce4-8835-08155476762b
+
+	measure Units = SUM ( Sales[Quantity] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 87703a93-f5a4-5cab-a55d-d7290b12eda9
+
+	measure 'Revenue PY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: \£#,0
+		displayFolder: Time comparison
+		lineageTag: c35c8161-2f62-5732-a2d1-39c8424ca925
+
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+		formatString: 0.0%
+		displayFolder: Time comparison
+		lineageTag: 56902eea-f8b7-58a3-aecf-7dcb81715129
+
+	measure 'Revenue FYTD' = TOTALYTD ( [Revenue], 'Calendar'[Date], "11-30" )
+		formatString: \£#,0
+		displayFolder: Time comparison
+		lineageTag: 322888dc-08f1-585f-9de1-ab149cbbf9af
+
+	measure 'Orders PY' = CALCULATE ( [Orders], SAMEPERIODLASTYEAR ( 'Calendar'[Date] ) )
+		formatString: #,0
+		displayFolder: Time comparison
+		lineageTag: 644e3fd7-3b7d-5e7a-9d65-8bd2ed33e897
+
+	measure 'Orders YoY %' = DIVIDE ( [Orders] - [Orders PY], [Orders PY] )
+		formatString: 0.0%
+		displayFolder: Time comparison
+		lineageTag: 2430fb59-e5ad-5dcc-9efb-372ddccaac84
+
+	measure Customers = CALCULATE ( DISTINCTCOUNT ( Sales[CustomerID] ), Sales[CustomerID] <> "Guest" )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 1aab8c4d-0a8d-5873-bc5d-86a41b7ed7c2
+
+	/// customers whose first purchase falls in the selected period; uses no relationship,
+	/// so the Customers table needs none to the calendar
+	measure 'New Customers' =
+			CALCULATE (
+				COUNTROWS ( Customers ),
+				TREATAS ( VALUES ( 'Calendar'[Date] ), Customers[FirstPurchase] )
+			)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: b3e6e6aa-e9b9-5a76-bd53-8d3a8ba606aa
+
+	measure 'Returning Customers' = [Customers] - [New Customers]
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 94b6cf6f-6056-5c78-8222-f0d0630045e7
+
+	/// share of the period's customers with at least two orders in the period
+	measure 'Repeat Customer Rate' =
+			VAR repeaters =
+				FILTER (
+					CALCULATETABLE ( VALUES ( Sales[CustomerID] ), Sales[CustomerID] <> "Guest" ),
+					CALCULATE ( DISTINCTCOUNT ( Sales[InvoiceNo] ) ) >= 2
+				)
+			RETURN
+				DIVIDE ( COUNTROWS ( repeaters ), [Customers] )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: db5f6722-b861-5118-9f79-9d0395bb2093
+
+	measure 'Guest Revenue Share' = DIVIDE ( CALCULATE ( [Revenue], Sales[CustomerID] = "Guest" ), [Revenue] )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: f529abdf-d146-56e0-943e-315b1ff985c9
+
+	/// cohort matrix: rows Sales[CohortMonth], columns Sales[MonthsSinceFirst]
+	measure 'Cohort Retention %' =
+			VAR cohortSize =
+				CALCULATE (
+					DISTINCTCOUNT ( Sales[CustomerID] ),
+					Sales[MonthsSinceFirst] = 0,
+					REMOVEFILTERS ( Sales[MonthsSinceFirst] ),
+					REMOVEFILTERS ( 'Calendar' )
+				)
+			RETURN
+				DIVIDE ( DISTINCTCOUNT ( Sales[CustomerID] ), cohortSize )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: b654b0aa-93eb-55d1-939f-4d2853ec1b35
+
+	measure 'Returned Value' = SUM ( Returns[Revenue] )
+		formatString: \£#,0
+		displayFolder: Returns
+		lineageTag: ef37adb2-6d68-5a72-b07d-1dc12a80cde9
+
+	measure 'Return Rate' = DIVIDE ( [Returned Value], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Returns
+		lineageTag: 760e36e7-70fa-5de4-9f70-66a26ef550bc
+
+	measure 'Revenue Share of Total' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED ( Countries ) ) )
+		formatString: 0.0%
+		displayFolder: Products and markets
+		lineageTag: 1470f862-0918-57b8-8d48-009a56e85c98
+
+	measure 'Product Rank' = RANKX ( ALLSELECTED ( Products[Product] ), [Revenue], , DESC, DENSE )
+		formatString: #,0
+		displayFolder: Products and markets
+		lineageTag: 6285c767-04d8-5e0a-8303-25c96f39f746
+
+	/// Cumulative share of total revenue for a Pareto chart with Products[Product] on the axis. It must iterate
+	/// the axis column itself: over another column, such as StockCode, the axis filter stays active and every
+	/// product would only see its own revenue. The total ignores the chart's top 200 filter.
+	measure 'Cumulative Revenue Share' =
+			VAR currentRevenue = [Revenue]
+			VAR productsUpToHere =
+				FILTER ( ALLSELECTED ( Products[Product] ), [Revenue] >= currentRevenue )
+			RETURN
+				DIVIDE ( SUMX ( productsUpToHere, [Revenue] ), CALCULATE ( [Revenue], REMOVEFILTERS ( Products ) ) )
+		formatString: 0.0%
+		displayFolder: Products and markets
+		lineageTag: 3af0e39d-7725-5eb5-8d04-f60d41baf31b
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: 9252e2b3-348f-5b30-bd6f-dabead8de51b
+		summarizeBy: none
+		sourceColumn: Column
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Column = text], {})
+
+	annotation PBI_ResultType = Table
+
